@@ -1,7 +1,5 @@
-// components/FAQ.tsx
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-
 
 const faqs = [
   {
@@ -34,45 +32,60 @@ const FAQ = () => {
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <section id="faq" className="py-32 bg-slate-50/50" data-testid="faq-section">
-      <div className="container mx-auto px-6">
+    <section id="faq" className="py-28 lg:py-44 bg-background" data-testid="faq-section">
+      <div className="max-w-6xl mx-auto px-6">
         <div className="max-w-3xl mx-auto text-center mb-20">
-          <h2 className="text-4xl md:text-6xl font-[900] tracking-tighter text-slate-900 mb-6" data-testid="faq-title">
+          {/* Section Badge */}
+          <div className="inline-flex items-center gap-3 rounded-full border border-[#0052FF]/30 bg-[#0052FF]/5 px-5 py-2 mb-10">
+            <span className="h-2 w-2 rounded-full bg-[#0052FF]" />
+            <span className="font-mono text-xs uppercase tracking-[0.15em] text-[#0052FF]">
+              Questions & Answers
+            </span>
+          </div>
+
+          {/* Headline */}
+          <h2 className="font-heading text-3xl md:text-5xl lg:text-6xl leading-[1.15] tracking-tight text-foreground mb-6" data-testid="faq-title">
             Frequently asked questions
           </h2>
-          <p className="text-lg text-slate-500 font-medium" data-testid="faq-description">
-            Everything you need to know about FileVault Pro
+
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed" data-testid="faq-description">
+            Everything you need to know about StashBox
           </p>
         </div>
-        
-        <div className="max-w-3xl mx-auto space-y-4">
+
+        {/* FAQ Grid */}
+        <div className="max-w-3xl mx-auto space-y-3">
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${
-                openIndex === index 
-                  ? 'border-indigo-200 shadow-lg shadow-indigo-50' 
-                  : 'border-slate-100 hover:border-slate-200'
+              className={`bg-card rounded-xl border transition-all duration-300 overflow-hidden ${
+                openIndex === index
+                  ? 'border-[#0052FF]/30 shadow-lg shadow-[#0052FF]/5'
+                  : 'border-border hover:border-[#0052FF]/20'
               }`}
               data-testid={`faq-item-${index}`}
             >
+              {/* Question Button */}
               <button
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                className="w-full p-6 text-left flex items-center justify-between gap-4"
+                className="w-full p-6 text-left flex items-center justify-between gap-4 hover:bg-muted/30 transition-colors"
               >
-                <h3 className="text-lg font-bold text-slate-900">{faq.question}</h3>
+                <h3 className="text-lg font-semibold text-foreground">{faq.question}</h3>
                 <ChevronDown
-                  className={`h-5 w-5 text-slate-400 flex-shrink-0 transition-transform duration-300 ${
-                    openIndex === index ? 'rotate-180 text-indigo-600' : ''
+                  className={`h-5 w-5 text-[#0052FF] flex-shrink-0 transition-transform duration-300 ${
+                    openIndex === index ? 'rotate-180' : ''
                   }`}
+                  strokeWidth={2}
                 />
               </button>
+
+              {/* Answer */}
               <div
                 className={`overflow-hidden transition-all duration-300 ${
                   openIndex === index ? 'max-h-96' : 'max-h-0'
                 }`}
               >
-                <p className="px-6 pb-6 text-slate-500 leading-relaxed">
+                <p className="px-6 pb-6 text-muted-foreground leading-relaxed">
                   {faq.answer}
                 </p>
               </div>
